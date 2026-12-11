@@ -3833,6 +3833,8 @@ function homeClick(e){
   var r=e.target.closest('[data-s]');if(!r)return;
   var h='#/'+r.dataset.s+(r.dataset.a?'/'+r.dataset.a:'');
   if(r.dataset.j)h='#/j/'+r.dataset.j;   /* tab Juz: buka mode halaman mushaf */
+  /* hasil pencarian diketuk: kosongkan kolom cari agar saat Back daftar 114 surat tampil utuh lagi */
+  var qi=$('q');if(qi&&qi.value){clearTimeout(qt);qi.value=''}
   location.hash=h;
 }
 $('hlist').addEventListener('click',homeClick);$('resume').addEventListener('click',homeClick);
