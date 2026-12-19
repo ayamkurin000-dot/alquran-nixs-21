@@ -2150,6 +2150,11 @@ html:not(#_):not(#_) #jdh3{grid-column:2 / 4;grid-row:2;justify-self:end;align-s
 html:not(#_):not(#_) .jdib{width:32px;height:32px}
 html:not(#_):not(#_) .jdib svg{width:18px;height:18px}
 html:not(#_):not(#_) #jdx{font-size:26px}
+
+/* bingkai jendela jadwal: TANPA animasi (cahaya berputar, denyut, kedip siku dimatikan; bingkai tampil diam) */
+html:not(#_):not(#_) #jdwin{animation:jdpop .3s cubic-bezier(.2,.9,.3,1.2) both}
+html:not(#_):not(#_) #jdwin::before{animation:none;background:linear-gradient(135deg,var(--jl),var(--jc) 35%,color-mix(in srgb,var(--jc) 55%,#000) 60%,var(--jl))}
+html:not(#_):not(#_) #jdwin::after{animation:none;opacity:.9}
 </style>
 </head>
 <body>
