@@ -1929,6 +1929,11 @@ html:not(#_):not(#_) #hbar>.tabs.jdwrap{grid-area:j;margin:0;padding:0}
 html:not(#_):not(#_) #hbar .jdwrap .tab{margin-top:0!important;white-space:nowrap}
 html:not(#_) .tabs.jdwrap .tab::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fafafa'/%3E%3Cstop offset='.5' stop-color='%238a8f94'/%3E%3Cstop offset='1' stop-color='%23eceff1'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.5' cy='.9' r='.95'%3E%3Cstop offset='0' stop-color='%237fd8f5'/%3E%3Cstop offset='.6' stop-color='%231aa3cf'/%3E%3Cstop offset='1' stop-color='%230a6a8c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='23' fill='url(%23r)'/%3E%3Ccircle cx='24' cy='24' r='19.5' fill='url(%23g)'/%3E%3Cellipse cx='24' cy='13.5' rx='13.5' ry='7.5' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3Cpath d='M24 17.5V24.5L29 27.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;animation:none!important}
 
+/* tombol Jadwal Sholat: tanpa ikon di kiri, teks lebih kecil agar muat di bingkainya; warna diputar JS (lihat skrip "warna tombol jadwal") */
+html:not(#_):not(#_):not(#_) #hbar .jdwrap .tab::before{display:none!important}
+html:not(#_):not(#_):not(#_) #hbar .jdwrap .tab,html:not(#_):not(#_):not(#_) #hbar .jdwrap .tab[aria-selected]{padding:9px 12px!important;text-align:center!important;
+  font-size:clamp(9px,2.6vw,11.5px)!important;letter-spacing:.03em!important;line-height:1.15;white-space:nowrap}
+html[data-gulung^="g"]:not(#_):not(#_):not(#_) #hbar .jdwrap .tab,html[data-gulung^="g"]:not(#_):not(#_):not(#_) #hbar .jdwrap .tab[aria-selected]{padding-left:24px!important}
 #jdbd{position:fixed;inset:0;z-index:100000;background:rgba(3,6,12,.6);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .18s both}
 #jdwin{position:relative;width:100%;max-width:420px;max-height:min(90vh,780px);display:flex;flex-direction:column;overflow:hidden;outline:none;
   background:var(--paper);color:var(--ink);border:2px solid var(--accent2);border-radius:20px;
@@ -6568,6 +6573,50 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   }
   function next(ms){clearTimeout(timer);timer=setTimeout(flash,ms)}
   next(1800);
+})();
+</script>
+<script>
+/* warna tombol jadwal: selalu BERBEDA dari tema kartu yang sedang aktif (neon / tombol / pita / gulungan / bawaan).
+   Warna tema dibaca dari variabel CSS yang aktif, lalu tombol diputar warnanya 180° (komplementer).
+   Tema yang nyaris abu-abu/hitam/putih diberi warna biru-hijau (toska) agar tetap tampak berbeda. */
+(function(){
+  var H=document.documentElement, tm=0, probe=null;
+  function resolve(v){
+    v=(v||'').trim(); if(!v)return null;
+    try{
+      if(!probe){probe=document.createElement('i');probe.style.cssText='position:absolute;width:0;height:0;visibility:hidden;pointer-events:none';document.body.appendChild(probe)}
+      probe.style.color='';probe.style.color=v; if(!probe.style.color)return null;
+      var m=getComputedStyle(probe).color.match(/[\d.]+/g); return m&&m.length>=3?[+m[0],+m[1],+m[2]]:null;
+    }catch(e){return null}
+  }
+  function hsl(c){
+    var r=c[0]/255,g=c[1]/255,b=c[2]/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,s=0;
+    if(d)s=d/(1-Math.abs(2*l-1)); return [0,s,l];
+  }
+  function ada(a,p){var v=H.getAttribute(a)||'';return v.indexOf(p)===0}
+  function kunci(){
+    if(ada('data-neon','n'))return ['--nc'];
+    if(ada('data-tombol','t'))return ['--tb','--ta'];
+    if(ada('data-pita','pita'))return ['--pb','--pa'];
+    if(ada('data-gulung','g'))return ['--gb','--ga'];
+    return ['--k1','--ke','--k2'];
+  }
+  function terapkan(){
+    var b=document.getElementById('jdw'); if(!b||!document.body)return;
+    var cs=getComputedStyle(H), hit=false, gelap=false, n=0;
+    kunci().forEach(function(k){
+      var c=resolve(cs.getPropertyValue(k)); n++; if(hit||!c)return;
+      var x=hsl(c); if(x[1]>=.25&&x[2]>=.2&&x[2]<=.92){hit=true;gelap=(n>1)}   /* warna isi terlalu gelap -> yang terbaca warna bingkai */
+    });
+    var f=hit?'hue-rotate(180deg) saturate(1.25)'+(gelap?' brightness(1.5)':''):'sepia(1) saturate(4) hue-rotate(165deg)';
+    b.style.setProperty('filter',f,'important');
+  }
+  function tunda(){clearTimeout(tm);tm=setTimeout(terapkan,120)}
+  function mulai(){
+    terapkan(); setTimeout(terapkan,500); setTimeout(terapkan,2000);
+    try{new MutationObserver(tunda).observe(H,{attributes:true,attributeFilter:['data-neon','data-tombol','data-pita','data-gulung','data-fx','style','class']})}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mulai); else mulai();
 })();
 </script>
 </body>
