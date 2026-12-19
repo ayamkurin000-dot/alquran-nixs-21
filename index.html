@@ -2169,6 +2169,53 @@ html:not(#_):not(#_) #jdx:focus-visible{box-shadow:inset 0 2px 2px rgba(255,255,
 html:not(#_):not(#_) #jdx:active{transform:translateY(1px);box-shadow:inset 0 3px 4px rgba(70,36,6,.8),inset 0 -1px 1px rgba(255,255,255,.35),0 0 0 2px rgba(22,10,3,.9),0 0 0 3px #c9953a,0 1px 2px rgba(0,0,0,.7)}
 html:not(#_):not(#_) #jdhd{overflow:visible}
 html:not(#_):not(#_) #jdh3{margin-right:4px}
+
+/* ===== AMALAN SUNAH BULAN INI: kulit/kain marun kuno, tinta krem & emas pudar (sengaja BERBEDA warna dari perkamen cokelat jadwal) ===== */
+html:not(#_):not(#_) #jdam{position:relative;isolation:isolate;flex:none;margin-top:2px;padding:12px 13px 10px;border-radius:7px;border:2px solid #b9893a;color:#f1dfba;
+  font-family:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style","URW Palladio L",Georgia,"Times New Roman",serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .96  0 0 0 0 .76  0 0 0 0 .5  2.6 0 0 0 -1.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23a%29'/%3E%3C/svg%3E") 0 0/170px 170px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.028' numOctaves='5' seed='17' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08  0 0 0 0 .01  0 0 0 0 .02  1.7 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3C/svg%3E") 0 0/300px 300px,
+    radial-gradient(ellipse 60% 38% at 50% 0%,rgba(205,105,80,.34),transparent 72%),
+    radial-gradient(ellipse 36% 24% at 88% 82%,rgba(0,0,0,.34),transparent 70%),
+    radial-gradient(ellipse 34% 22% at 10% 90%,rgba(0,0,0,.30),transparent 70%),
+    radial-gradient(ellipse at 50% 45%,#722b2d 0%,#5a2021 55%,#3b1112 100%);
+  box-shadow:inset 0 0 26px 4px rgba(18,3,3,.72),inset 0 0 3px 1px rgba(0,0,0,.85),0 0 0 1px rgba(36,8,6,.92),0 0 12px rgba(185,137,58,.28),0 3px 10px rgba(0,0,0,.55)}
+/* garis bingkai dalam, emas pudar */
+html:not(#_):not(#_) #jdam::before{content:"";position:absolute;inset:4px;z-index:0;pointer-events:none;border:1px solid rgba(217,168,74,.72);border-radius:3px;
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,0),inset 0 0 0 4px rgba(217,168,74,.22)}
+/* siku emas di empat sudut */
+html:not(#_):not(#_) #jdam::after{content:"";position:absolute;inset:2px;z-index:2;pointer-events:none;--b:#e5bd62;
+  background:
+    linear-gradient(var(--b),var(--b)) 0 0/15px 2px,linear-gradient(var(--b),var(--b)) 0 0/2px 15px,
+    linear-gradient(var(--b),var(--b)) 100% 0/15px 2px,linear-gradient(var(--b),var(--b)) 100% 0/2px 15px,
+    linear-gradient(var(--b),var(--b)) 0 100%/15px 2px,linear-gradient(var(--b),var(--b)) 0 100%/2px 15px,
+    linear-gradient(var(--b),var(--b)) 100% 100%/15px 2px,linear-gradient(var(--b),var(--b)) 100% 100%/2px 15px;
+  background-repeat:no-repeat}
+#jdam .amh{position:relative;z-index:1;text-align:center}
+#jdam .amk{display:block;font-size:9.5px;font-weight:700;letter-spacing:.22em;color:#d9a84a;text-shadow:0 1px 1px rgba(0,0,0,.7)}
+#jdam #amt{display:block;margin-top:2px;font-size:21px;font-weight:800;letter-spacing:.05em;line-height:1.15;
+  background:linear-gradient(180deg,#fff0bd 0%,#eec96c 40%,#b8832a 58%,#f1d37e 80%,#c99238 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 1px 0 #200707) drop-shadow(0 0 6px rgba(235,175,55,.35))}
+#jdam #amd{display:block;margin:3px auto 0;max-width:270px;font-size:11.5px;font-style:italic;line-height:1.35;color:#e8cf9d;text-shadow:0 1px 1px rgba(0,0,0,.7)}
+#jdam #amd.hr{color:#f3c97a}
+#jdam .amo{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:8px 6px 4px;color:#d9a84a;font-size:11px;line-height:1}
+#jdam .amo::before,#jdam .amo::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(217,168,74,.8))}
+#jdam .amo::after{background:linear-gradient(270deg,transparent,rgba(217,168,74,.8))}
+#jdam #aml{position:relative;z-index:1;list-style:none;margin:0;padding:0}
+#jdam .ami{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;padding:7px 5px;border-radius:6px}
+#jdam .ami+.ami{border-top:1px dotted rgba(217,168,74,.38);border-top-left-radius:0;border-top-right-radius:0}
+#jdam .amn{display:grid;place-items:center;width:21px;height:21px;margin-top:1px;border-radius:50%;font-size:11.5px;font-weight:800;color:#3a0f0f;
+  background:radial-gradient(circle at 34% 26%,#fff0b8 0%,#e9c15a 30%,#b9822a 70%,#6e4310 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 0 0 1px #2a0a0a,0 0 0 2px rgba(217,168,74,.55),0 2px 3px rgba(0,0,0,.6);text-shadow:0 1px 0 rgba(255,236,170,.7)}
+#jdam .ami b{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1.25;color:#ffe8aa;text-shadow:0 1px 1px rgba(0,0,0,.7)}
+#jdam .amx{display:block;margin-top:2px;font-size:11.5px;line-height:1.42;color:#ecd9b4;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+#jdam .ami cite{display:block;margin-top:2px;font-size:10px;font-style:italic;color:#d9a84a}
+#jdam .ami.on{background:linear-gradient(100deg,rgba(217,168,74,.10),rgba(217,168,74,.28) 55%,rgba(217,168,74,.10));box-shadow:inset 0 0 0 1px rgba(233,193,90,.75),0 0 9px rgba(217,168,74,.30)}
+#jdam .amb{display:inline-block;margin-left:6px;padding:0 6px;border-radius:99px;vertical-align:1px;font-size:8.5px;font-weight:800;letter-spacing:.1em;color:#3a0f0f;background:linear-gradient(180deg,#f6dc8c,#c8902f);text-shadow:none}
+#jdam #amh{position:relative;z-index:1;margin:6px 0 0;padding:6px 6px 0;border-top:1px solid rgba(217,168,74,.45);text-align:center;font-size:11px;font-style:italic;line-height:1.4;color:#f0d9a2}
+#jdam #amf{position:relative;z-index:1;margin:5px 0 0;text-align:center;font-size:9px;line-height:1.35;color:#d9c39b;opacity:.7}
 </style>
 </head>
 <body>
@@ -3367,6 +3414,98 @@ html:not(#_):not(#_) #jdh3{margin-right:4px}
         return (hm_>=1&&hm_<=12&&hd>0&&hy>0)?hd+' '+HJR[hm_-1]+' '+hy:'';
       }catch(e){return ''}
     }
+    /* ===== AMALAN SUNAH BULAN HIJRIAH yang sedang berjalan (tampil di bawah keterangan lokasi) =====
+       Tiap butir: [judul, penjelasan, sumber, [tgl awal, tgl akhir] (opsional: ditandai "HARI INI" bila tanggal Hijriah cocok)].
+       Keterangan ringkas; amalan yang tidak punya dalil khusus ditulis apa adanya. */
+    var AMALAN=[
+      {k:'Salah satu dari empat bulan haram. Puasa paling utama setelah Ramadhan ada di bulan ini.',h:1,i:[
+        ['Puasa Asyura (10 Muharram)','Menghapus dosa setahun yang lalu.','HR. Muslim',[10,10]],
+        ['Puasa Tasu\u2019a (9 Muharram)','Disunahkan menyertai puasa Asyura, meneladani niat Nabi \uFDFA.','HR. Muslim',[9,9]],
+        ['Puasa sunah di bulan Muharram','Puasa paling utama setelah Ramadhan adalah puasa di bulan Allah, Muharram.','HR. Muslim'],
+        ['Menyantuni anak yatim','Tradisi para ulama Nusantara pada awal sampai 10 Muharram: bersedekah dan menyayangi anak yatim.','Tradisi ulama',[1,10]]]},
+      {k:'Tidak ada amalan khusus yang ditetapkan syariat; tetaplah istiqamah beribadah.',i:[
+        ['Meluruskan keyakinan tentang Shafar','Tidak ada kesialan atau bulan pembawa bencana. Nabi \uFDFA menolak anggapan itu.','HR. Bukhari & Muslim'],
+        ['Puasa Senin-Kamis & Ayyamul Bidh','Puasa sunah rutin tetap dianjurkan di bulan ini.','HR. Tirmidzi & Nasa\u2019i'],
+        ['Memperbanyak istighfar & sedekah','Amal yang paling dicintai Allah adalah yang terus-menerus walau sedikit.','HR. Bukhari & Muslim']]},
+      {k:'Bulan kelahiran Nabi Muhammad \uFDFA.',i:[
+        ['Memperbanyak shalawat','Allah dan para malaikat bershalawat kepada Nabi; orang beriman diperintahkan bershalawat.','QS. Al-Ahzab: 56'],
+        ['Puasa Senin','Ketika ditanya tentang puasa Senin, Nabi \uFDFA bersabda bahwa itu hari kelahiran beliau.','HR. Muslim'],
+        ['Memperingati Maulid Nabi \uFDFA','Membaca sirah, Barzanji/Diba\u2019, dan bersedekah; tradisi yang diamalkan ulama Ahlussunnah wal Jamaah.','Tradisi ulama',[12,12]],
+        ['Meneladani akhlak Nabi \uFDFA','Mempelajari sirah dan mengamalkan sunah dalam keseharian.','QS. Al-Ahzab: 21']]},
+      {k:'Tidak ada amalan khusus yang ditetapkan; jaga semangat ibadah setelah bulan Maulid.',i:[
+        ['Menjaga istiqamah','Meneruskan kebiasaan baik yang dimulai di Rabiul Awal.','HR. Bukhari & Muslim'],
+        ['Puasa Ayyamul Bidh (13, 14, 15)','Tiga hari puasa sunah di pertengahan setiap bulan Hijriah.','HR. Nasa\u2019i',[13,15]],
+        ['Ziarah kubur & haul para ulama','Mengingat kematian dan mendoakan ahli kubur; haul diamalkan ulama Nusantara.','HR. Muslim & tradisi ulama']]},
+      {k:'Tidak ada amalan khusus yang ditetapkan; isi dengan amalan rutin yang dicintai Allah.',i:[
+        ['Puasa Senin-Kamis','Amal dilaporkan kepada Allah pada hari Senin dan Kamis.','HR. Tirmidzi'],
+        ['Shalat malam & Dhuha','Sebaik-baik shalat setelah shalat fardhu adalah shalat malam.','HR. Muslim'],
+        ['Sedekah & silaturahmi','Silaturahmi melapangkan rezeki dan memanjangkan umur.','HR. Bukhari & Muslim']]},
+      {k:'Tidak ada amalan khusus yang ditetapkan; saatnya bersiap menyambut bulan-bulan mulia.',i:[
+        ['Mulai mengqadha puasa yang tertinggal','Menunaikan utang puasa lebih awal sebelum Ramadhan berikutnya.','HR. Bukhari & Muslim'],
+        ['Puasa Ayyamul Bidh (13, 14, 15)','Tiga hari puasa sunah di pertengahan setiap bulan Hijriah.','HR. Nasa\u2019i',[13,15]],
+        ['Memperbanyak istighfar','Membersihkan diri sebelum memasuki bulan haram Rajab.','Hikmah ulama']]},
+      {k:'Salah satu dari empat bulan haram (Asyhurul Hurum), bulan yang dimuliakan Allah.',h:1,i:[
+        ['Menjauhi maksiat dan kezaliman','Allah melarang menzalimi diri sendiri pada bulan-bulan haram.','QS. At-Taubah: 36'],
+        ['Memperbanyak puasa sunah','Para ulama menganjurkan puasa di bulan haram. Tidak ada hadits shahih yang mengkhususkan puasa Rajab sebulan penuh.','HR. Abu Dawud'],
+        ['Memperbanyak istighfar & taubat','Waktu yang baik membersihkan diri sebelum Sya\u2019ban dan Ramadhan.','Hikmah ulama'],
+        ['Memperingati Isra\u2019 Mi\u2019raj (27 Rajab)','Peristiwa diwajibkannya shalat lima waktu: jaga shalat dan perbanyak shalawat.','QS. Al-Isra\u2019: 1',[27,27]],
+        ['Menyiapkan diri menyambut Ramadhan','Melatih puasa sunah, tilawah, dan memperbaiki hubungan dengan sesama.','Tradisi ulama']]},
+      {k:'Bulan antara Rajab dan Ramadhan yang sering dilalaikan manusia.',i:[
+        ['Memperbanyak puasa sunah','Nabi \uFDFA paling banyak berpuasa sunah di bulan Sya\u2019ban.','HR. Bukhari & Muslim'],
+        ['Mengqadha puasa Ramadhan','Selesaikan utang puasa sebelum Ramadhan berikutnya tiba.','HR. Bukhari & Muslim'],
+        ['Malam Nisfu Sya\u2019ban (15 Sya\u2019ban)','Dihidupkan ulama dengan dzikir, doa, dan membaca Yasin. Tidak ada tata cara shalat khusus yang shahih.','HR. Ibnu Majah & tradisi ulama',[15,15]],
+        ['Memperbanyak shalawat','Sya\u2019ban dikenal sebagai bulan shalawat.','QS. Al-Ahzab: 56'],
+        ['Ziarah, mendoakan keluarga, saling memaafkan','Tradisi menjelang Ramadhan di Nusantara (ruwahan/nyadran).','Tradisi ulama']]},
+      {k:'Bulan paling mulia; pintu-pintu kebaikan dibuka lebar.',i:[
+        ['Puasa Ramadhan & sahur','Berpuasa dengan iman dan mengharap pahala; di dalam sahur ada keberkahan.','HR. Bukhari & Muslim'],
+        ['Qiyam Ramadhan (Tarawih)','Dosa yang lalu diampuni bagi yang menunaikannya dengan iman dan mengharap pahala.','HR. Bukhari & Muslim'],
+        ['Tadarus & khatam Al-Qur\u2019an','Jibril menemui Nabi \uFDFA setiap malam Ramadhan untuk saling menyimak Al-Qur\u2019an.','HR. Bukhari'],
+        ['Memberi makan orang berbuka','Mendapat pahala semisal orang yang berpuasa tersebut.','HR. Tirmidzi'],
+        ['10 malam terakhir: Lailatul Qadar & I\u2019tikaf','Carilah Lailatul Qadar pada malam-malam ganjil sepuluh hari terakhir.','HR. Bukhari',[21,30]]]},
+      {k:'Bulan kemenangan setelah sebulan penuh berpuasa.',i:[
+        ['Shalat Idul Fitri & takbiran','Mengagungkan Allah atas petunjuk-Nya.','QS. Al-Baqarah: 185',[1,1]],
+        ['Puasa enam hari di bulan Syawal','Bersama puasa Ramadhan, pahalanya seperti puasa setahun penuh.','HR. Muslim'],
+        ['Halal bihalal & silaturahmi','Saling memaafkan dan menyambung kekerabatan.','Tradisi ulama Nusantara'],
+        ['Menjaga amalan Ramadhan','Amal yang paling dicintai Allah adalah yang terus-menerus walau sedikit.','HR. Bukhari & Muslim']]},
+      {k:'Salah satu dari empat bulan haram.',h:1,i:[
+        ['Menjauhi maksiat dan kezaliman','Allah melarang menzalimi diri sendiri pada bulan-bulan haram.','QS. At-Taubah: 36'],
+        ['Memperbanyak puasa sunah','Para ulama menganjurkan puasa di bulan-bulan haram.','HR. Abu Dawud'],
+        ['Menyiapkan haji & umrah','Nabi \uFDFA melaksanakan umrah pada bulan ini; mulailah menabung dan belajar manasik.','HR. Bukhari & Muslim'],
+        ['Berniat dan menabung untuk berkurban','Persiapan menyambut Idul Adha.','Tradisi ulama']]},
+      {k:'Salah satu dari empat bulan haram, memuat sepuluh hari yang paling utama sepanjang tahun.',h:1,i:[
+        ['Memperbanyak amal shalih 10 hari pertama','Tidak ada hari yang amal shalih di dalamnya lebih dicintai Allah daripada hari-hari ini.','HR. Bukhari',[1,10]],
+        ['Puasa Arafah (9 Dzulhijjah)','Menghapus dosa setahun yang lalu dan setahun yang akan datang (bagi yang tidak sedang berhaji).','HR. Muslim',[9,9]],
+        ['Takbir, tahlil, tahmid','Perbanyak dzikir. Takbir setelah shalat fardhu dimulai sejak Subuh 9 sampai Asar 13 Dzulhijjah.','HR. Ahmad & fikih Syafi\u2019i',[1,13]],
+        ['Shalat Idul Adha & berkurban','Berkurban pada 10-13 Dzulhijjah; sunnah muakkadah menurut mazhab Syafi\u2019i.','QS. Al-Kautsar: 2',[10,13]]]}
+    ];
+    function hijriObj(y,m,d){
+      try{
+        var o={}; new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})
+          .formatToParts(new Date(Date.UTC(y,m,d,12))).forEach(function(p){o[p.type]=p.value});
+        var b=parseInt(o.month,10), t=parseInt(o.day,10), th=parseInt(o.year,10);
+        return (b>=1&&b<=12&&t>0&&th>0)?{b:b,t:t,y:th}:null;
+      }catch(e){return null}
+    }
+    var amKey='';
+    function amalan(H){
+      var box=el('jdam'); if(!box)return;
+      var hj=hijriObj(H.y,H.m,H.d); if(!hj){ box.style.display='none'; return }
+      var key=hj.y+'-'+hj.b+'-'+hj.t+'-'+H.dow; if(key===amKey&&el('aml').children.length)return; amKey=key;
+      box.style.display='';
+      var A=AMALAN[hj.b-1], bn=HJR[hj.b-1];
+      el('amt').textContent=bn+' '+hj.y+' H';
+      var d=el('amd'); d.textContent=A.k; d.className=A.h?'hr':'';
+      el('aml').innerHTML=A.i.map(function(x,n){
+        var on=x[3]&&hj.t>=x[3][0]&&hj.t<=x[3][1];
+        return '<li class="ami'+(on?' on':'')+'"><span class="amn">'+(n+1)+'</span><div><b>'+x[0]+(on?'<span class="amb">HARI INI</span>':'')+'</b><span class="amx">'+x[1]+'</span><cite>'+x[2]+'</cite></div></li>';
+      }).join('');
+      var c=[];
+      if(hj.t>=13&&hj.t<=15)c.push('Hari ini termasuk Ayyamul Bidh: disunahkan berpuasa.');
+      if(H.dow===1||H.dow===4)c.push('Hari '+HARI[H.dow]+': disunahkan berpuasa.');
+      if(H.dow===5)c.push('Hari Jumat: perbanyak shalawat dan baca Surat Al-Kahfi.');
+      if(!c.length)c.push('Setiap hari: dzikir pagi-petang, shalat Dhuha, dan shalat malam.');
+      el('amh').textContent='\u2726 '+c.join(' ');
+    }
     /* salin gaya jendela terjemah pemutar (latar, tekstur, warna & cahaya teks) ke kotak mutiara */
     function gayaTr(){
       var q=el('jdq'), pl=document.getElementById('pl'); if(!q||!pl)return;
@@ -3394,6 +3533,7 @@ html:not(#_):not(#_) #jdh3{margin-right:4px}
       el('jdtg1').textContent='Hari ini / '+HARI[H.dow];
       var hj=hijri(H.y,H.m,H.d);
       el('jdtg2').textContent=H.d+' '+BLN[H.m]+' '+H.y+(hj?' / '+hj:'');
+      amalan(H);
       ev.forEach(function(e,i){
         var r=el('jdr-'+e.k); if(!r)return;
         r.querySelector('.jdt').textContent=fmt(e.t);
@@ -3424,7 +3564,11 @@ html:not(#_):not(#_) #jdh3{margin-right:4px}
         +'<div id="jdq" role="button" tabindex="0" aria-live="polite" aria-label="Kata mutiara. Ketuk untuk hadits lainnya"><span id="jdqk"></span><p id="jdqt"></p><cite id="jdqs"></cite><small id="jdqh">ketuk untuk hadits lainnya</small></div>'
         +'<div id="jdtg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b id="jdtg1"></b><span id="jdtg2"></span></div></div>'
         +'<div id="jdls" role="list">'+rows+'</div>'
-        +'<p id="jdft"></p></div></section>';
+        +'<p id="jdft"></p>'
+        +'<section id="jdam" aria-labelledby="amt"><div class="amh"><span class="amk">\u2726 AMALAN SUNAH BULAN INI \u2726</span><b id="amt"></b><span id="amd"></span></div>'
+        +'<div class="amo" aria-hidden="true">\u2726</div><ul id="aml"></ul><p id="amh"></p>'
+        +'<p id="amf">Tanggal Hijriah mengikuti kalender Umm al-Qura dan bisa berbeda 1 hari dengan penetapan Kemenag/NU. Keterangan ringkas; untuk rincian hukum, tanyakan kepada kiai atau ulama Anda.</p></section>'
+        +'</div></section>';
       document.body.appendChild(bd);
       bd.addEventListener('click',function(e){ if(e.target===bd)tutup() });
       el('jdx').onclick=tutup;
