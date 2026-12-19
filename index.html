@@ -1929,7 +1929,7 @@ html:not(#_):not(#_) #hbar>.tabs.jdwrap{grid-area:j;margin:0;padding:0}
 html:not(#_):not(#_) #hbar .jdwrap .tab{margin-top:0!important;white-space:nowrap}
 html:not(#_) .tabs.jdwrap .tab::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fafafa'/%3E%3Cstop offset='.5' stop-color='%238a8f94'/%3E%3Cstop offset='1' stop-color='%23eceff1'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.5' cy='.9' r='.95'%3E%3Cstop offset='0' stop-color='%237fd8f5'/%3E%3Cstop offset='.6' stop-color='%231aa3cf'/%3E%3Cstop offset='1' stop-color='%230a6a8c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='23' fill='url(%23r)'/%3E%3Ccircle cx='24' cy='24' r='19.5' fill='url(%23g)'/%3E%3Cellipse cx='24' cy='13.5' rx='13.5' ry='7.5' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3Cpath d='M24 17.5V24.5L29 27.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;animation:none!important}
 
-#jdbd{position:fixed;inset:0;z-index:55;background:rgba(3,6,12,.6);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .18s both}
+#jdbd{position:fixed;inset:0;z-index:100000;background:rgba(3,6,12,.6);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .18s both}
 #jdwin{position:relative;width:100%;max-width:420px;max-height:min(90vh,780px);display:flex;flex-direction:column;overflow:hidden;outline:none;
   background:var(--paper);color:var(--ink);border:2px solid var(--accent2);border-radius:20px;
   box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 18px color-mix(in srgb,var(--accent2) 35%,transparent);animation:jdpop .22s both}
@@ -1939,6 +1939,8 @@ html:not(#_) .tabs.jdwrap .tab::before{background-image:url("data:image/svg+xml,
 #jdhd .jdtt{flex:1;min-width:0}
 #jdh1{display:block;font-size:26px;font-weight:700;line-height:1.1;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 #jdh2{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
+#jdh3{display:block;font-size:12.5px;font-weight:600;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#_) #toast{z-index:100001}
 .jdib{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
 .jdib:hover,.jdib:focus-visible{background:rgba(255,255,255,.2);outline:none}
 .jdib svg{width:22px;height:22px}
@@ -1948,6 +1950,9 @@ html:not(#_) .tabs.jdwrap .tab::before{background-image:url("data:image/svg+xml,
   background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 30%,var(--paper)),color-mix(in srgb,var(--accent2) 8%,var(--paper)));
   border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);outline:none}
 #jdq:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent)}
+#jdqk{display:inline-block;margin-bottom:8px;padding:2px 10px;border-radius:99px;font-size:10.5px;font-weight:700;letter-spacing:.08em;background:color-mix(in srgb,var(--accent2) 28%,transparent);color:var(--accent)}
+#jdq[data-k="s"] #jdqk{background:color-mix(in srgb,#b58cff 30%,transparent);color:#d8c2ff}
+#jdq[data-k="u"] #jdqk{background:color-mix(in srgb,#58d6a0 28%,transparent);color:#a6f0cf}
 #jdqt{margin:0;font-size:15.5px;line-height:1.6}
 #jdqs{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--accent)}
 #jdqh{display:block;margin-top:6px;font-size:10.5px;opacity:.55}
@@ -3090,41 +3095,59 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
         BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
         HJR=['Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Sya\u2019ban','Ramadhan','Syawal','Dzulqa\u2019dah','Dzulhijjah'],
         SUMBER={gps:'GPS',manual:'pilihan Anda',ip:'perkiraan jaringan',bawaan:'lokasi bawaan'};
-    /* kata mutiara: hadits-hadits shahih dari Shahih Bukhari & Shahih Muslim (terjemahan ringkas) */
+    /* kata mutiara. Kategori: h = hadits shahih (Shahih Bukhari & Muslim), u = hikmah ulama, s = hikmah ulama sufi.
+       Hadits diterjemahkan ringkas; ucapan ulama dinukil maknanya dari kitab-kitab yang masyhur. */
     var HADITS=[
-      ['Sesungguhnya setiap amal itu tergantung pada niatnya, dan setiap orang akan mendapatkan sesuai apa yang ia niatkan.','HR. Bukhari & Muslim'],
-      ['Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.','HR. Bukhari & Muslim'],
-      ['Tidak sempurna iman salah seorang di antara kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.','HR. Bukhari & Muslim'],
-      ['Sebaik-baik kalian adalah orang yang belajar Al-Qur\u2019an dan mengajarkannya.','HR. Bukhari'],
-      ['Orang yang kuat bukanlah yang menang dalam bergulat, tetapi orang yang mampu menguasai dirinya ketika marah.','HR. Bukhari & Muslim'],
-      ['Seorang muslim adalah orang yang kaum muslimin lainnya selamat dari gangguan lisan dan tangannya.','HR. Bukhari & Muslim'],
-      ['Barang siapa menempuh suatu jalan untuk mencari ilmu, Allah akan memudahkan baginya jalan menuju surga.','HR. Muslim'],
-      ['Ada dua nikmat yang banyak manusia tertipu di dalamnya: kesehatan dan waktu luang.','HR. Bukhari'],
-      ['Permudahlah dan jangan mempersulit, berilah kabar gembira dan jangan membuat orang lari menjauh.','HR. Bukhari & Muslim'],
-      ['Tidak akan masuk surga orang yang di dalam hatinya terdapat kesombongan sebesar biji sawi.','HR. Muslim'],
-      ['Barang siapa tidak menyayangi (sesama), ia tidak akan disayangi.','HR. Bukhari & Muslim'],
-      ['Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Dia melihat kepada hati dan amal kalian.','HR. Muslim'],
-      ['Agama itu adalah nasihat.','HR. Muslim'],
-      ['Bersuci adalah separuh dari iman.','HR. Muslim'],
-      ['Sedekah tidak akan mengurangi harta.','HR. Muslim'],
-      ['Tangan yang di atas (pemberi) lebih baik daripada tangan yang di bawah (peminta).','HR. Bukhari & Muslim'],
-      ['Barang siapa menutupi aib seorang muslim, Allah akan menutupi aibnya di dunia dan akhirat.','HR. Muslim'],
-      ['Barang siapa meringankan kesusahan seorang mukmin di dunia, Allah akan meringankan kesusahannya pada hari kiamat.','HR. Muslim'],
-      ['Hendaklah kalian selalu jujur, karena kejujuran membawa kepada kebaikan, dan kebaikan membawa ke surga.','HR. Bukhari & Muslim'],
-      ['Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia memuliakan tamunya.','HR. Bukhari & Muslim'],
-      ['Barang siapa beriman kepada Allah dan hari akhir, janganlah ia menyakiti tetangganya.','HR. Bukhari & Muslim'],
-      ['Dua kalimat yang ringan di lisan, berat di timbangan, dan dicintai oleh Allah Yang Maha Pengasih: Subhanallahi wa bihamdihi, Subhanallahil \u2018azhim.','HR. Bukhari & Muslim'],
-      ['Perumpamaan shalat lima waktu seperti sungai yang deras mengalir di depan pintu rumah salah seorang dari kalian; ia mandi di dalamnya lima kali setiap hari.','HR. Muslim'],
-      ['Barang siapa shalat Subuh, maka ia berada dalam jaminan (perlindungan) Allah.','HR. Muslim'],
-      ['Tidaklah seorang muslim tertimpa kelelahan, sakit, kekhawatiran, kesedihan, gangguan, atau kesusahan, bahkan duri yang menusuknya, melainkan Allah menghapus dengannya sebagian dosa-dosanya.','HR. Bukhari & Muslim'],
-      ['Sesungguhnya Allah itu indah dan menyukai keindahan. Sombong adalah menolak kebenaran dan meremehkan manusia.','HR. Muslim'],
-      ['Aku dan orang yang mengurus anak yatim berada di surga seperti ini (beliau mengisyaratkan dengan jari telunjuk dan jari tengah).','HR. Bukhari'],
-      ['Shalat lima waktu, Jumat ke Jumat, dan Ramadhan ke Ramadhan adalah penghapus dosa di antaranya, selama dosa-dosa besar dijauhi.','HR. Muslim'],
-      ['Janganlah kalian saling mendengki, saling membenci, dan saling membelakangi. Jadilah kalian hamba-hamba Allah yang bersaudara.','HR. Muslim'],
-      ['Kekayaan bukanlah banyaknya harta, tetapi kekayaan (sejati) adalah kayanya hati.','HR. Bukhari & Muslim'],
-      ['Barang siapa yang Allah kehendaki kebaikan baginya, Allah akan memahamkannya dalam urusan agama.','HR. Bukhari & Muslim'],
-      ['Jauhilah prasangka, karena prasangka adalah ucapan yang paling dusta.','HR. Bukhari & Muslim']
+      ['Sesungguhnya setiap amal itu tergantung pada niatnya, dan setiap orang akan mendapatkan sesuai apa yang ia niatkan.','HR. Bukhari & Muslim','h'],
+      ['Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.','HR. Bukhari & Muslim','h'],
+      ['Tidak sempurna iman salah seorang di antara kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.','HR. Bukhari & Muslim','h'],
+      ['Sebaik-baik kalian adalah orang yang belajar Al-Qur\u2019an dan mengajarkannya.','HR. Bukhari','h'],
+      ['Orang yang kuat bukanlah yang menang dalam bergulat, tetapi orang yang mampu menguasai dirinya ketika marah.','HR. Bukhari & Muslim','h'],
+      ['Seorang muslim adalah orang yang kaum muslimin lainnya selamat dari gangguan lisan dan tangannya.','HR. Bukhari & Muslim','h'],
+      ['Barang siapa menempuh suatu jalan untuk mencari ilmu, Allah akan memudahkan baginya jalan menuju surga.','HR. Muslim','h'],
+      ['Ada dua nikmat yang banyak manusia tertipu di dalamnya: kesehatan dan waktu luang.','HR. Bukhari','h'],
+      ['Permudahlah dan jangan mempersulit, berilah kabar gembira dan jangan membuat orang lari menjauh.','HR. Bukhari & Muslim','h'],
+      ['Tidak akan masuk surga orang yang di dalam hatinya terdapat kesombongan sebesar biji sawi.','HR. Muslim','h'],
+      ['Barang siapa tidak menyayangi (sesama), ia tidak akan disayangi.','HR. Bukhari & Muslim','h'],
+      ['Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Dia melihat kepada hati dan amal kalian.','HR. Muslim','h'],
+      ['Agama itu adalah nasihat.','HR. Muslim','h'],
+      ['Bersuci adalah separuh dari iman.','HR. Muslim','h'],
+      ['Sedekah tidak akan mengurangi harta.','HR. Muslim','h'],
+      ['Tangan yang di atas (pemberi) lebih baik daripada tangan yang di bawah (peminta).','HR. Bukhari & Muslim','h'],
+      ['Barang siapa menutupi aib seorang muslim, Allah akan menutupi aibnya di dunia dan akhirat.','HR. Muslim','h'],
+      ['Barang siapa meringankan kesusahan seorang mukmin di dunia, Allah akan meringankan kesusahannya pada hari kiamat.','HR. Muslim','h'],
+      ['Hendaklah kalian selalu jujur, karena kejujuran membawa kepada kebaikan, dan kebaikan membawa ke surga.','HR. Bukhari & Muslim','h'],
+      ['Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia memuliakan tamunya.','HR. Bukhari & Muslim','h'],
+      ['Barang siapa beriman kepada Allah dan hari akhir, janganlah ia menyakiti tetangganya.','HR. Bukhari & Muslim','h'],
+      ['Dua kalimat yang ringan di lisan, berat di timbangan, dan dicintai oleh Allah Yang Maha Pengasih: Subhanallahi wa bihamdihi, Subhanallahil \u2018azhim.','HR. Bukhari & Muslim','h'],
+      ['Perumpamaan shalat lima waktu seperti sungai yang deras mengalir di depan pintu rumah salah seorang dari kalian; ia mandi di dalamnya lima kali setiap hari.','HR. Muslim','h'],
+      ['Barang siapa shalat Subuh, maka ia berada dalam jaminan (perlindungan) Allah.','HR. Muslim','h'],
+      ['Tidaklah seorang muslim tertimpa kelelahan, sakit, kekhawatiran, kesedihan, gangguan, atau kesusahan, bahkan duri yang menusuknya, melainkan Allah menghapus dengannya sebagian dosa-dosanya.','HR. Bukhari & Muslim','h'],
+      ['Sesungguhnya Allah itu indah dan menyukai keindahan. Sombong adalah menolak kebenaran dan meremehkan manusia.','HR. Muslim','h'],
+      ['Aku dan orang yang mengurus anak yatim berada di surga seperti ini (beliau mengisyaratkan dengan jari telunjuk dan jari tengah).','HR. Bukhari','h'],
+      ['Shalat lima waktu, Jumat ke Jumat, dan Ramadhan ke Ramadhan adalah penghapus dosa di antaranya, selama dosa-dosa besar dijauhi.','HR. Muslim','h'],
+      ['Janganlah kalian saling mendengki, saling membenci, dan saling membelakangi. Jadilah kalian hamba-hamba Allah yang bersaudara.','HR. Muslim','h'],
+      ['Kekayaan bukanlah banyaknya harta, tetapi kekayaan (sejati) adalah kayanya hati.','HR. Bukhari & Muslim','h'],
+      ['Barang siapa yang Allah kehendaki kebaikan baginya, Allah akan memahamkannya dalam urusan agama.','HR. Bukhari & Muslim','h'],
+      ['Jauhilah prasangka, karena prasangka adalah ucapan yang paling dusta.','HR. Bukhari & Muslim','h'],
+      ['Hisablah dirimu sebelum kamu dihisab, dan timbanglah amalmu sebelum amalmu ditimbang.','Umar bin Khattab r.a. (sahabat)','u'],
+      ['Ilmu lebih baik daripada harta: ilmu menjagamu, sedangkan hartalah yang harus engkau jaga.','Ali bin Abi Thalib r.a. (sahabat)','u'],
+      ['Barang siapa beramal tanpa ilmu, kerusakan yang ia buat lebih banyak daripada perbaikannya.','Umar bin Abdul Aziz (khalifah, tabi\u2019in)','u'],
+      ['Wahai anak Adam, engkau hanyalah kumpulan hari-hari; setiap satu hari berlalu, hilanglah sebagian dari dirimu.','Hasan al-Bashri (tabi\u2019in, ulama sufi)','s'],
+      ['Kami lebih memerlukan sedikit adab daripada banyak ilmu.','Abdullah bin al-Mubarak (ulama salaf)','u'],
+      ['Ilmu adalah hewan buruan dan tulisan adalah pengikatnya; ikatlah buruanmu dengan tali yang kuat.','Imam asy-Syafi\u2019i','u'],
+      ['Ilmu tanpa amal adalah kegilaan, dan amal tanpa ilmu tidak akan ada.','Imam al-Ghazali (Ayyuhal Walad)','s'],
+      ['Tasawuf adalah engkau bersama Allah tanpa penghubung.','Junaid al-Baghdadi (sufi)','s'],
+      ['Ya Allah, bila aku menyembah-Mu karena takut neraka, bakarlah aku di dalamnya; bila karena mengharap surga, haramkanlah surga bagiku; tetapi bila aku menyembah-Mu semata karena Engkau, janganlah Engkau halangi aku dari keindahan wajah-Mu.','Rabi\u2019ah al-\u2018Adawiyah (sufi, dikisahkan)','s'],
+      ['Di antara tanda bersandar pada amal adalah berkurangnya harapan ketika terjadi kesalahan.','Ibnu \u2018Athaillah as-Sakandari (al-Hikam)','s'],
+      ['Menunda-nunda amal sampai tersedia waktu luang adalah tanda kebodohan diri.','Ibnu \u2018Athaillah as-Sakandari (al-Hikam)','s'],
+      ['Jangan bergaul dengan orang yang keadaannya tidak membangkitkan semangatmu dan ucapannya tidak menunjukkanmu kepada Allah.','Ibnu \u2018Athaillah as-Sakandari (al-Hikam)','s'],
+      ['Kuburlah wujudmu di dalam tanah kerendahan; sesuatu yang tumbuh tanpa ditanam, tidak sempurna hasilnya.','Ibnu \u2018Athaillah as-Sakandari (al-Hikam)','s'],
+      ['Dengarkanlah seruling buluh ini bertutur; ia mengadukan duka perpisahan.','Jalaluddin Rumi (Matsnawi, bait pembuka)','s'],
+      ['Dzikir bagi hati seperti air bagi ikan; maka bagaimana keadaan ikan bila dikeluarkan dari air?','Ibnu Taimiyyah (dinukil Ibnul Qayyim)','u'],
+      ['Kalau hidup sekadar hidup, babi di hutan pun hidup. Kalau bekerja sekadar bekerja, kera juga bekerja.','Buya Hamka (ulama Nusantara)','u']
     ];
+    var KAT={h:'HADITS SHAHIH',u:'MUTIARA ULAMA',s:'MUTIARA SUFI'};
     /* tipe ikon: m = bulan, r = matahari di ufuk, s = matahari */
     var ROWS=[['imsak','Imsak','m'],['subuh','Subuh','m'],['terbit','Terbit','r'],['dhuha','Dhuha','s'],['dzuhur','Zuhur','s'],['ashar','Asar','s'],['maghrib','Magrib','r'],['isya','Isya','m']];
     var IK={
@@ -3150,8 +3173,12 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
       }catch(e){return ''}
     }
     function acak(){
-      var i; do{i=Math.floor(Math.random()*HADITS.length)}while(i===lastQ&&HADITS.length>1);
-      lastQ=i; el('jdqt').textContent='\u201C'+HADITS[i][0]+'\u201D'; el('jdqs').textContent='\u2014 '+HADITS[i][1];
+      /* 60% hadits shahih, 40% mutiara ulama/sufi; tidak mengulang yang barusan tampil */
+      var h=[],u=[]; HADITS.forEach(function(x,i){ (x[2]==='h'?h:u).push(i) });
+      var pool=(Math.random()<0.6)?h:u, i; do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===lastQ&&pool.length>1);
+      lastQ=i; var x=HADITS[i];
+      el('jdqk').textContent=KAT[x[2]]; el('jdq').setAttribute('data-k',x[2]);
+      el('jdqt').textContent='\u201C'+x[0]+'\u201D'; el('jdqs').textContent='\u2014 '+x[1];
     }
     function segarkan(){
       if(!bd)return;
@@ -3160,6 +3187,8 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
       if(cur+1<ev.length) nx=ev[cur+1]; else { nx={n:'Imsak',t:hariWaktu(now,1).t.imsak}; besok=true; }
       el('jdh1').textContent=nx.n+' '+fmt(nx.t);
       el('jdh2').textContent=(besok?'besok pagi, ':'')+'dalam '+durasi(Math.max(1,Math.ceil((nx.t-now)/MS)));
+      var cari=(L.sumber==='bawaan'||!L.sumber)&&(sedang||ipBusy);
+      el('jdh3').textContent='\ud83d\udccd '+(L.nama||'Lokasi perkiraan')+(cari?' \u00b7 mencari lokasi Anda\u2026':'');
       el('jdtg1').textContent='Hari ini / '+HARI[H.dow];
       var hj=hijri(H.y,H.m,H.d);
       el('jdtg2').textContent=H.d+' '+BLN[H.m]+' '+H.y+(hj?' / '+hj:'');
@@ -3168,7 +3197,7 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
         r.querySelector('.jdt').textContent=fmt(e.t);
         r.className='jdr ty-'+ROWS[i][2]+(i===cur?' now':'')+((!besok&&nx&&nx.k===e.k)?' nx':'');
       });
-      el('jdft').textContent='Wilayah: '+(L.nama||'lokasi perkiraan')+(SUMBER[L.sumber]?' ('+SUMBER[L.sumber]+')':'')+'. Metode LFNU (Kemenag/NU), dihitung di perangkat. Imsak = Subuh \u2212 10 menit.';
+      el('jdft').textContent='Jadwal mengikuti lokasi Anda'+(SUMBER[L.sumber]?' ('+SUMBER[L.sumber]+')':'')+'; ketuk \ud83d\udccd untuk memperbarui. Metode LFNU (Kemenag/NU), dihitung di perangkat. Imsak = Subuh \u2212 10 menit.';
     }
     function tekan(e){
       if(!bd)return;
@@ -3186,11 +3215,11 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
       bd=document.createElement('div'); bd.id='jdbd';
       var rows=ROWS.map(function(r){return '<div class="jdr ty-'+r[2]+'" id="jdr-'+r[0]+'"><span class="jdi">'+IK[r[2]]+'</span><span class="jdn">'+r[1]+'</span><span class="jdt">--.--</span></div>'}).join('');
       bd.innerHTML='<section id="jdwin" role="dialog" aria-modal="true" aria-labelledby="jdh1" tabindex="-1">'
-        +'<div id="jdhd"><div class="jdtt"><b id="jdh1">Jadwal Sholat</b><small id="jdh2"></small></div>'
+        +'<div id="jdhd"><div class="jdtt"><b id="jdh1">Jadwal Sholat</b><small id="jdh2"></small><small id="jdh3"></small></div>'
         +'<button type="button" class="jdib" id="jdloc" aria-label="Perbarui lokasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>'
         +'<button type="button" class="jdib" id="jdx" aria-label="Tutup jadwal sholat">\u00d7</button></div>'
         +'<div id="jdbody">'
-        +'<div id="jdq" role="button" tabindex="0" aria-live="polite" aria-label="Kata mutiara. Ketuk untuk hadits lainnya"><p id="jdqt"></p><cite id="jdqs"></cite><small id="jdqh">ketuk untuk hadits lainnya</small></div>'
+        +'<div id="jdq" role="button" tabindex="0" aria-live="polite" aria-label="Kata mutiara. Ketuk untuk hadits lainnya"><span id="jdqk"></span><p id="jdqt"></p><cite id="jdqs"></cite><small id="jdqh">ketuk untuk hadits lainnya</small></div>'
         +'<div id="jdtg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b id="jdtg1"></b><span id="jdtg2"></span></div></div>'
         +'<div id="jdls" role="list">'+rows+'</div>'
         +'<p id="jdft"></p></div></section>';
@@ -3201,6 +3230,7 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
       var q=el('jdq'); q.onclick=acak; q.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); acak() } };
       document.addEventListener('keydown',tekan,true);
       acak(); segarkan(); timer=setInterval(segarkan,5000);
+      setTimeout(segarkan,1500); setTimeout(segarkan,4000);   /* lokasi (IP/GPS) biasanya tiba beberapa detik setelah halaman dibuka */
       el('jdwin').focus();
     }
     function tutup(){
@@ -3210,6 +3240,14 @@ html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%
     }
     /* skrip ini berjalan SEBELUM markup #hbar ada di halaman -> pakai delegasi klik di dokumen, bukan menempel langsung ke tombol */
     document.addEventListener('click',function(e){ var t=e.target&&e.target.closest?e.target.closest('#jdw'):null; if(t)buka() });
+    /* BUKA OTOMATIS: begitu halaman dibuka (setelah layar pembuka/splash hilang) yang tampil lebih dulu adalah jendela Jadwal Sholat sesuai lokasi pengguna */
+    var coba=0;
+    function bukaAwal(){
+      if(document.documentElement.classList.contains('pre')&&coba++<50){ setTimeout(bukaAwal,200); return }
+      if(!document.getElementById('sbd')) buka();
+    }
+    if(document.readyState==='complete') setTimeout(bukaAwal,300);
+    else window.addEventListener('load',function(){ setTimeout(bukaAwal,300) });
   })();
   window.__jadwalSholat.uji=function(n){buka();bunyi({n:n||'SUBUH',t:Date.now()},true);tick()};
   isi(); otomatis(); setInterval(tick,1000);
