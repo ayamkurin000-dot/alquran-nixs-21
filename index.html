@@ -2072,6 +2072,45 @@ html:not(#_):not(#_) .jdr.nx::after{content:"";position:absolute;left:3px;top:50
 html:not(#_):not(#_) #jdft{font-size:9.5px;line-height:1.3;opacity:.55;color:#cfe0ff;padding:0 4px}
 @media (prefers-reduced-motion:reduce){
   html:not(#_):not(#_) #jdwin,html:not(#_):not(#_) #jdwin::before,html:not(#_):not(#_) #jdwin::after,html:not(#_):not(#_) #jdhd::after,html:not(#_):not(#_) #jdq::before,html:not(#_):not(#_) .jdr,html:not(#_):not(#_) .jdr.now,html:not(#_):not(#_) .jdr.nx::after,html:not(#_):not(#_) #jdloc svg,html:not(#_):not(#_) #jdqt{animation:none}}
+
+/* ===== daftar waktu sholat: kertas kuno kerajaan (perkamen tua, tepi gosong, bingkai ganda emas-cokelat, ornamen sudut, tinta cokelat) ===== */
+html:not(#_):not(#_) #jdls{position:relative;isolation:isolate;gap:0;padding:9px 8px;border-radius:7px;border:2px solid #6b3f0e;color:#3a2210;
+  font-family:"Palatino Linotype","Book Antiqua",Palatino,"Iowan Old Style","URW Palladio L",Georgia,"Times New Roman",serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25  0 0 0 0 .13  0 0 0 0 .03  3.4 0 0 0 -1.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23s%29'/%3E%3C/svg%3E") 0 0/180px 180px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .07' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .05  1.6 0 0 0 -.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E") 0 0/220px 220px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.032' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42  0 0 0 0 .24  0 0 0 0 .06  1.5 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/320px 320px,
+    radial-gradient(ellipse 38% 26% at 18% 22%,rgba(150,95,30,.30),transparent 70%),
+    radial-gradient(ellipse 30% 22% at 84% 70%,rgba(140,85,25,.28),transparent 70%),
+    radial-gradient(ellipse 26% 18% at 60% 10%,rgba(160,110,40,.22),transparent 70%),
+    radial-gradient(ellipse 34% 20% at 20% 92%,rgba(130,80,20,.26),transparent 70%),
+    radial-gradient(ellipse at 50% 45%,#f1e1b6 0%,#e6cf98 55%,#cfa966 100%);
+  box-shadow:inset 0 0 22px 3px rgba(105,55,12,.62),inset 0 0 3px 1px rgba(55,28,5,.75),0 0 0 1px rgba(255,214,120,.35),0 0 14px rgba(214,150,45,.38),0 3px 10px rgba(0,0,0,.55);
+  animation:jdkertas 5s ease-in-out infinite}
+@keyframes jdkertas{50%{box-shadow:inset 0 0 22px 3px rgba(105,55,12,.62),inset 0 0 3px 1px rgba(55,28,5,.75),0 0 0 1px rgba(255,214,120,.6),0 0 22px rgba(230,165,55,.6),0 3px 10px rgba(0,0,0,.55)}}
+/* garis bingkai dalam (ganda) */
+html:not(#_):not(#_) #jdls::before{content:"";position:absolute;inset:4px;z-index:0;pointer-events:none;border:1px solid rgba(107,63,14,.85);border-radius:3px;
+  box-shadow:inset 0 0 0 3px rgba(233,208,152,.0),inset 0 0 0 4px rgba(107,63,14,.35)}
+/* ornamen sudut kerajaan */
+html:not(#_):not(#_) #jdls::after{content:"";position:absolute;inset:2px;z-index:2;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg transform='translate%280 0%29' fill='none' stroke='%236b3f0e' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M3 27V9Q3 3 9 3H27'/%3E%3Cpath d='M7 27V11Q7 7 11 7H27' stroke-width='.7' opacity='.8'/%3E%3Cpath d='M3 14Q9 14 9 9' stroke-width='.9'/%3E%3Cpath d='M14 3Q14 9 9 9' stroke-width='.9'/%3E%3Ccircle cx='9' cy='9' r='2.1' fill='%23a8741f' stroke='%236b3f0e' stroke-width='.8'/%3E%3Cpath d='M3 3l3.4 0-3.4 3.4z' fill='%236b3f0e' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 0 0/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg transform='translate%2830 0%29 scale%28-1 1%29' fill='none' stroke='%236b3f0e' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M3 27V9Q3 3 9 3H27'/%3E%3Cpath d='M7 27V11Q7 7 11 7H27' stroke-width='.7' opacity='.8'/%3E%3Cpath d='M3 14Q9 14 9 9' stroke-width='.9'/%3E%3Cpath d='M14 3Q14 9 9 9' stroke-width='.9'/%3E%3Ccircle cx='9' cy='9' r='2.1' fill='%23a8741f' stroke='%236b3f0e' stroke-width='.8'/%3E%3Cpath d='M3 3l3.4 0-3.4 3.4z' fill='%236b3f0e' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 100% 0/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg transform='translate%280 30%29 scale%281 -1%29' fill='none' stroke='%236b3f0e' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M3 27V9Q3 3 9 3H27'/%3E%3Cpath d='M7 27V11Q7 7 11 7H27' stroke-width='.7' opacity='.8'/%3E%3Cpath d='M3 14Q9 14 9 9' stroke-width='.9'/%3E%3Cpath d='M14 3Q14 9 9 9' stroke-width='.9'/%3E%3Ccircle cx='9' cy='9' r='2.1' fill='%23a8741f' stroke='%236b3f0e' stroke-width='.8'/%3E%3Cpath d='M3 3l3.4 0-3.4 3.4z' fill='%236b3f0e' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 0 100%/26px 26px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg transform='translate%2830 30%29 scale%28-1 -1%29' fill='none' stroke='%236b3f0e' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M3 27V9Q3 3 9 3H27'/%3E%3Cpath d='M7 27V11Q7 7 11 7H27' stroke-width='.7' opacity='.8'/%3E%3Cpath d='M3 14Q9 14 9 9' stroke-width='.9'/%3E%3Cpath d='M14 3Q14 9 9 9' stroke-width='.9'/%3E%3Ccircle cx='9' cy='9' r='2.1' fill='%23a8741f' stroke='%236b3f0e' stroke-width='.8'/%3E%3Cpath d='M3 3l3.4 0-3.4 3.4z' fill='%236b3f0e' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 100% 100%/26px 26px no-repeat}
+html:not(#_):not(#_) .jdr{z-index:1;padding:5px 16px 5px 17px;color:#3a2210;text-shadow:0 1px 0 rgba(255,244,210,.55)}
+html:not(#_):not(#_) .jdr+.jdr::before{left:30px;right:16px;height:1px;background:repeating-linear-gradient(90deg,rgba(90,52,14,.6) 0 3px,transparent 3px 6px)}
+html:not(#_):not(#_) .jdr .jdn{font-weight:700;letter-spacing:.05em;font-size:14px}
+html:not(#_):not(#_) .jdr .jdt{font-family:inherit;font-weight:800;font-size:15px;letter-spacing:.05em;color:#2b1707;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 1px 0 rgba(255,244,210,.55)}
+html:not(#_):not(#_) .jdr .jdi svg{filter:drop-shadow(0 1px 0 rgba(255,240,200,.6))}
+html:not(#_):not(#_) .jdr.ty-m .jdi{color:#3f4a8c}
+html:not(#_):not(#_) .jdr.ty-r .jdi{color:#b24d12}
+html:not(#_):not(#_) .jdr.ty-s .jdi{color:#a86a05}
+/* sekarang: tinta emas yang bergeser di atas perkamen */
+html:not(#_):not(#_) .jdr.now{color:#4a2204;background:linear-gradient(100deg,rgba(196,132,28,.10) 0%,rgba(214,150,40,.50) 50%,rgba(196,132,28,.10) 100%) 0 0/220% 100%;
+  box-shadow:inset 0 0 0 1px rgba(110,62,12,.7),inset 0 0 10px rgba(180,115,20,.35),0 0 8px rgba(220,160,50,.45);text-shadow:0 1px 0 rgba(255,244,210,.6)}
+html:not(#_):not(#_) .jdr.now .jdt{color:#4a1d02;text-shadow:0 1px 0 rgba(255,244,210,.6),0 0 6px rgba(230,170,60,.7)}
+/* berikutnya: tinta merah cinnabar */
+html:not(#_):not(#_) .jdr.nx{color:#8a1b10}
+html:not(#_):not(#_) .jdr.nx .jdt{color:#8a1b10;text-shadow:0 1px 0 rgba(255,244,210,.55),0 0 6px rgba(190,50,30,.45)}
+html:not(#_):not(#_) .jdr.nx::after{background:#a3261a;box-shadow:0 0 7px rgba(190,50,30,.85);left:5px}
+@media (prefers-reduced-motion:reduce){html:not(#_):not(#_) #jdls{animation:none}}
 </style>
 </head>
 <body>
