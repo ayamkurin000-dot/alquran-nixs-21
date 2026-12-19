@@ -1974,6 +1974,102 @@ html[data-neon^="n"]:not(#_) #jdhd{background:linear-gradient(135deg,color-mix(i
 html[data-neon^="n"]:not(#_) #jdq{border-color:var(--nl);background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 30%,#04081a),color-mix(in srgb,var(--nc) 8%,#04081a))}
 html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%,transparent);color:var(--nl)}
 @media (prefers-reduced-motion:reduce){#jdwin,#jdbd{animation:none}}
+
+/* ===== JADWAL SHOLAT v2: futuristik, ramping, padat, bingkai neon berputar + animasi ===== */
+@property --jang{syntax:'<angle>';initial-value:0deg;inherits:false}
+html:not(#_):not(#_) #jdwin{--jc:var(--nc,var(--accent2));--jl:var(--nl,var(--accent));
+  max-width:344px;max-height:min(92vh,700px);border:0;border-radius:22px;
+  background:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/100% 4px,
+    radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--jc) 22%,transparent),transparent 62%),
+    linear-gradient(180deg,#070c18,#03060e);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--jc) 40%,transparent),0 0 22px color-mix(in srgb,var(--jc) 45%,transparent),0 0 60px color-mix(in srgb,var(--jc) 18%,transparent),0 20px 50px rgba(0,0,0,.75);
+  animation:jdpop .3s cubic-bezier(.2,.9,.3,1.2) both,jdnapas 4s ease-in-out .3s infinite}
+@keyframes jdnapas{50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--jc) 60%,transparent),0 0 32px color-mix(in srgb,var(--jc) 65%,transparent),0 0 80px color-mix(in srgb,var(--jc) 26%,transparent),0 20px 50px rgba(0,0,0,.75)}}
+/* bingkai: cahaya berputar mengelilingi tepi */
+html:not(#_):not(#_) #jdwin::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;pointer-events:none;z-index:5;
+  background:conic-gradient(from var(--jang),transparent 0deg,var(--jc) 40deg,var(--jl) 70deg,transparent 110deg,transparent 180deg,var(--jc) 220deg,var(--jl) 250deg,transparent 290deg,color-mix(in srgb,var(--jc) 35%,transparent) 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:jdputar 5s linear infinite}
+@keyframes jdputar{to{--jang:360deg}}
+/* siku bingkai (corner bracket) */
+html:not(#_):not(#_) #jdwin::after{content:"";position:absolute;inset:6px;border-radius:17px;pointer-events:none;z-index:4;opacity:.9;
+  --b:var(--jl);
+  background:
+    linear-gradient(var(--b),var(--b)) 0 0/16px 2px,linear-gradient(var(--b),var(--b)) 0 0/2px 16px,
+    linear-gradient(var(--b),var(--b)) 100% 0/16px 2px,linear-gradient(var(--b),var(--b)) 100% 0/2px 16px,
+    linear-gradient(var(--b),var(--b)) 0 100%/16px 2px,linear-gradient(var(--b),var(--b)) 0 100%/2px 16px,
+    linear-gradient(var(--b),var(--b)) 100% 100%/16px 2px,linear-gradient(var(--b),var(--b)) 100% 100%/2px 16px;
+  background-repeat:no-repeat;animation:jdsiku 2.8s ease-in-out infinite}
+@keyframes jdsiku{50%{opacity:.35}}
+
+/* kepala: jam besar bercahaya + garis pindai */
+html:not(#_):not(#_) #jdhd{position:relative;padding:9px 4px 8px 16px;gap:0;overflow:hidden;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--jc) 62%,#000),color-mix(in srgb,var(--jc) 18%,#02050c) 85%);
+  border-bottom:1px solid color-mix(in srgb,var(--jl) 45%,transparent)}
+html:not(#_):not(#_) #jdhd::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:jdkilau 4.5s ease-in-out infinite}
+@keyframes jdkilau{0%,55%{left:-60%}100%{left:130%}}
+html:not(#_):not(#_) #jdh1{font-size:23px;font-weight:800;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 12px var(--jl),0 0 2px #fff}
+html:not(#_):not(#_) #jdh2{font-size:11.5px;margin-top:1px;opacity:.95;letter-spacing:.02em}
+html:not(#_):not(#_) #jdh3{font-size:11px;margin-top:2px;font-weight:500;opacity:.8}
+html:not(#_):not(#_) .jdib{width:38px;height:38px;position:relative;z-index:1}
+html:not(#_):not(#_) .jdib svg{width:20px;height:20px;filter:drop-shadow(0 0 4px var(--jl))}
+html:not(#_):not(#_) #jdloc svg{animation:jdpin 2.2s ease-in-out infinite}
+@keyframes jdpin{50%{transform:translateY(-2px)}}
+html:not(#_):not(#_) #jdx{font-size:30px}
+
+html:not(#_):not(#_) #jdbody{padding:8px 9px 9px;gap:6px;scrollbar-width:none}
+html:not(#_):not(#_) #jdbody::-webkit-scrollbar{display:none}
+
+/* HADITS: latar berbeda (hijau-toska/biru/ungu per kategori) + baris rapat */
+html:not(#_):not(#_) #jdq{padding:8px 12px 6px;border-radius:12px;border:1px solid #2ee6c0;color:#e8fff9;overflow:hidden;
+  background:linear-gradient(160deg,#06403a 0%,#0a5a4f 55%,#073a3a 100%);
+  box-shadow:inset 0 0 18px rgba(46,230,192,.16),0 0 10px rgba(46,230,192,.18);transition:transform .15s}
+html:not(#_):not(#_) #jdq:active{transform:scale(.985)}
+html:not(#_):not(#_) #jdq[data-k="u"]{border-color:#5aa9ff;background:linear-gradient(160deg,#0b2450 0%,#123a7a 55%,#0b2a5c 100%);box-shadow:inset 0 0 18px rgba(90,169,255,.18),0 0 10px rgba(90,169,255,.2)}
+html:not(#_):not(#_) #jdq[data-k="s"]{border-color:#c28bff;background:linear-gradient(160deg,#2a0e4d 0%,#4a1f86 55%,#34135f 100%);box-shadow:inset 0 0 18px rgba(194,139,255,.2),0 0 10px rgba(194,139,255,.22)}
+html:not(#_):not(#_) #jdq::before{content:"";position:absolute;left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:jdpindai 3.6s linear infinite;pointer-events:none}
+@keyframes jdpindai{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+html:not(#_):not(#_) #jdqk{margin-bottom:3px;padding:1px 8px;font-size:9.5px;letter-spacing:.14em;background:rgba(0,0,0,.35);color:#7dffe3;border:1px solid rgba(125,255,227,.45)}
+html:not(#_):not(#_) #jdq[data-k="u"] #jdqk{color:#a9d2ff;border-color:rgba(169,210,255,.5);background:rgba(0,0,0,.35)}
+html:not(#_):not(#_) #jdq[data-k="s"] #jdqk{color:#e2c8ff;border-color:rgba(226,200,255,.5);background:rgba(0,0,0,.35)}
+html:not(#_):not(#_) #jdqt{font-size:13px;line-height:1.3;font-weight:500;color:#f2fffb;animation:jdteks .45s both}
+@keyframes jdteks{from{opacity:0;transform:translateY(4px)}}
+html:not(#_):not(#_) #jdqs{margin-top:4px;font-size:11.5px;line-height:1.2;color:#ffe08a;font-weight:600}
+html:not(#_):not(#_) #jdqh{margin-top:3px;font-size:9.5px;line-height:1.1;opacity:.6;color:#fff}
+
+/* tanggal: satu baris ramping */
+html:not(#_):not(#_) #jdtg{gap:10px;padding:6px 11px;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--jc) 20%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--jc) 32%,transparent);color:#eaf1ff}
+html:not(#_):not(#_) #jdtg svg{width:22px;height:22px;color:var(--jl);filter:drop-shadow(0 0 4px var(--jc))}
+html:not(#_):not(#_) #jdtg b{font-size:13.5px;line-height:1.2}
+html:not(#_):not(#_) #jdtg span{font-size:11.5px;line-height:1.25;opacity:.8}
+
+/* daftar waktu: padat, kolom kiri bergaris neon */
+html:not(#_):not(#_) #jdls{gap:0;padding:3px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid color-mix(in srgb,var(--jc) 22%,transparent);color:#dfe8f8}
+html:not(#_):not(#_) .jdr{position:relative;grid-template-columns:24px 1fr auto;gap:6px;padding:5.5px 10px 5.5px 11px;font-size:14px;line-height:1.15;border-radius:8px;animation:jdmasuk .4s both}
+html:not(#_):not(#_) .jdr:nth-child(1){animation-delay:.05s}html:not(#_):not(#_) .jdr:nth-child(2){animation-delay:.1s}
+html:not(#_):not(#_) .jdr:nth-child(3){animation-delay:.15s}html:not(#_):not(#_) .jdr:nth-child(4){animation-delay:.2s}
+html:not(#_):not(#_) .jdr:nth-child(5){animation-delay:.25s}html:not(#_):not(#_) .jdr:nth-child(6){animation-delay:.3s}
+html:not(#_):not(#_) .jdr:nth-child(7){animation-delay:.35s}html:not(#_):not(#_) .jdr:nth-child(8){animation-delay:.4s}
+@keyframes jdmasuk{from{opacity:0;transform:translateX(-12px)}}
+html:not(#_):not(#_) .jdr+.jdr::before{content:"";position:absolute;left:34px;right:10px;top:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--jc) 30%,transparent),transparent)}
+html:not(#_):not(#_) .jdr .jdi svg{width:17px;height:17px;filter:drop-shadow(0 0 3px currentColor)}
+html:not(#_):not(#_) .jdr .jdn{letter-spacing:.02em}
+html:not(#_):not(#_) .jdr .jdt{font-size:14.5px;font-weight:700;letter-spacing:.06em;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color:#fff}
+/* sekarang: pita pindai bergerak */
+html:not(#_):not(#_) .jdr.now{color:var(--jl);font-weight:700;background:linear-gradient(100deg,color-mix(in srgb,var(--jc) 14%,transparent) 0%,color-mix(in srgb,var(--jc) 46%,transparent) 50%,color-mix(in srgb,var(--jc) 14%,transparent) 100%) 0 0/220% 100%;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--jl) 55%,transparent),0 0 12px color-mix(in srgb,var(--jc) 40%,transparent);animation:jdmasuk .4s both,jdgeser 3s linear infinite}
+@keyframes jdgeser{to{background-position:-220% 0}}
+html:not(#_):not(#_) .jdr.now .jdt{color:var(--jl);text-shadow:0 0 8px var(--jc)}
+/* berikutnya: titik berdenyut */
+html:not(#_):not(#_) .jdr.nx{color:#ffab45;font-weight:700}
+html:not(#_):not(#_) .jdr.nx .jdt{color:#ffb85c;text-shadow:0 0 8px rgba(255,160,50,.8)}
+html:not(#_):not(#_) .jdr.nx::after{content:"";position:absolute;left:3px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#ff9f2e;box-shadow:0 0 8px #ff9f2e;animation:jddenyut 1.2s ease-in-out infinite}
+@keyframes jddenyut{50%{transform:scale(1.7);opacity:.4}}
+html:not(#_):not(#_) #jdft{font-size:9.5px;line-height:1.3;opacity:.55;color:#cfe0ff;padding:0 4px}
+@media (prefers-reduced-motion:reduce){
+  html:not(#_):not(#_) #jdwin,html:not(#_):not(#_) #jdwin::before,html:not(#_):not(#_) #jdwin::after,html:not(#_):not(#_) #jdhd::after,html:not(#_):not(#_) #jdq::before,html:not(#_):not(#_) .jdr,html:not(#_):not(#_) .jdr.now,html:not(#_):not(#_) .jdr.nx::after,html:not(#_):not(#_) #jdloc svg,html:not(#_):not(#_) #jdqt{animation:none}}
 </style>
 </head>
 <body>
