@@ -1920,6 +1920,55 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) .hbx.photo{min-height:0}
 }
 @keyframes kilatLewat{to{transform:translateX(290%) skewX(-18deg)}}
 @media (prefers-reduced-motion:reduce){.kilat{display:none}}
+
+/* ===== Jadwal Sholat: bilah cari diperpendek + tombol Jadwal Sholat di sampingnya + jendela popup ===== */
+html:not(#_):not(#_) #hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"q j" "t t";column-gap:9px;align-items:center}
+html:not(#_):not(#_) #hbar>#q{grid-area:q;min-width:0}
+html:not(#_):not(#_) #hbar>.tabs{grid-area:t}
+html:not(#_):not(#_) #hbar>.tabs.jdwrap{grid-area:j;margin:0;padding:0}
+html:not(#_):not(#_) #hbar .jdwrap .tab{margin-top:0!important;white-space:nowrap}
+html:not(#_) .tabs.jdwrap .tab::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fafafa'/%3E%3Cstop offset='.5' stop-color='%238a8f94'/%3E%3Cstop offset='1' stop-color='%23eceff1'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.5' cy='.9' r='.95'%3E%3Cstop offset='0' stop-color='%237fd8f5'/%3E%3Cstop offset='.6' stop-color='%231aa3cf'/%3E%3Cstop offset='1' stop-color='%230a6a8c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='23' fill='url(%23r)'/%3E%3Ccircle cx='24' cy='24' r='19.5' fill='url(%23g)'/%3E%3Cellipse cx='24' cy='13.5' rx='13.5' ry='7.5' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23fff' stroke-width='3.2'/%3E%3Cpath d='M24 17.5V24.5L29 27.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;animation:none!important}
+
+#jdbd{position:fixed;inset:0;z-index:55;background:rgba(3,6,12,.6);display:flex;align-items:center;justify-content:center;padding:14px;animation:fade .18s both}
+#jdwin{position:relative;width:100%;max-width:420px;max-height:min(90vh,780px);display:flex;flex-direction:column;overflow:hidden;outline:none;
+  background:var(--paper);color:var(--ink);border:2px solid var(--accent2);border-radius:20px;
+  box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 18px color-mix(in srgb,var(--accent2) 35%,transparent);animation:jdpop .22s both}
+@keyframes jdpop{from{transform:translateY(14px) scale(.97);opacity:0}}
+#jdhd{display:flex;align-items:center;gap:2px;padding:10px 6px 10px 18px;color:#fff;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 55%,#000),color-mix(in srgb,var(--accent2) 22%,#000))}
+#jdhd .jdtt{flex:1;min-width:0}
+#jdh1{display:block;font-size:26px;font-weight:700;line-height:1.1;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+#jdh2{display:block;font-size:12.5px;opacity:.92;margin-top:2px}
+.jdib{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.jdib:hover,.jdib:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.jdib svg{width:22px;height:22px}
+#jdx{font-size:34px;line-height:1;font-weight:300}
+#jdbody{overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:10px}
+#jdq{position:relative;cursor:pointer;text-align:center;padding:16px 18px 12px;border-radius:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 30%,var(--paper)),color-mix(in srgb,var(--accent2) 8%,var(--paper)));
+  border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);outline:none}
+#jdq:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent)}
+#jdqt{margin:0;font-size:15.5px;line-height:1.6}
+#jdqs{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--accent)}
+#jdqh{display:block;margin-top:6px;font-size:10.5px;opacity:.55}
+#jdtg{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#jdtg svg{width:30px;height:30px;flex:none;color:var(--accent)}
+#jdtg b{display:block;font-size:16px}
+#jdtg span{display:block;font-size:13px;opacity:.85}
+#jdls{display:flex;flex-direction:column;gap:2px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.jdr{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;padding:9px 12px;border-radius:10px;font-size:16px}
+.jdr .jdi{display:grid;place-items:center}
+.jdr .jdi svg{width:20px;height:20px}
+.jdr.ty-m .jdi{color:#8fa8ff}.jdr.ty-r .jdi{color:#ffa24a}.jdr.ty-s .jdi{color:#ffc21a}
+.jdr .jdt{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.02em}
+.jdr.now{background:color-mix(in srgb,var(--accent2) 22%,transparent);color:var(--accent);font-weight:700}
+.jdr.nx{color:#ff9f2e;font-weight:700}
+#jdft{margin:0;font-size:11.5px;line-height:1.5;opacity:.7;text-align:center}
+html[data-neon^="n"]:not(#_) #jdwin{border-color:var(--nl);background:rgba(4,8,18,.97);box-shadow:var(--nglow),0 18px 50px rgba(0,0,0,.7)}
+html[data-neon^="n"]:not(#_) #jdhd{background:linear-gradient(135deg,color-mix(in srgb,var(--nc) 70%,#000),color-mix(in srgb,var(--nc) 28%,#000))}
+html[data-neon^="n"]:not(#_) #jdq{border-color:var(--nl);background:linear-gradient(180deg,color-mix(in srgb,var(--nc) 30%,#04081a),color-mix(in srgb,var(--nc) 8%,#04081a))}
+html[data-neon^="n"]:not(#_) .jdr.now{background:color-mix(in srgb,var(--nc) 30%,transparent);color:var(--nl)}
+@media (prefers-reduced-motion:reduce){#jdwin,#jdbd{animation:none}}
 </style>
 </head>
 <body>
@@ -2025,7 +2074,13 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) .hbx.photo{min-height:0}
     var dip=alt>0?1.76/60*Math.sqrt(alt):0, hs=-(0.8333+dip);
     var asr=deg(Math.atan(1/(1+Math.tan(rad(Math.abs(lat-dec))))));
     function t(h){return h===h?atas(base+h*3600000)+IHTIYATH*MS:NaN}
-    return [t(noon-ha(SUBUH)),t(noon),t(noon+ha(asr)),t(noon+ha(hs)),t(noon+ha(ISYA))];
+    var out=[t(noon-ha(SUBUH)),t(noon),t(noon+ha(asr)),t(noon+ha(hs)),t(noon+ha(ISYA))];
+    /* tambahan untuk popup Jadwal Sholat (papan LED tidak memakainya): Terbit = matahari terbit tanpa koreksi ketinggian & tanpa ihtiyath;
+       Dhuha = matahari 4,5 derajat di atas ufuk. Imsak (Subuh - 10 menit) dihitung di popup. */
+    var hT=ha(-0.8333), hD=ha(4.5);
+    out.terbit=hT===hT?atas(base+(noon-hT)*3600000):NaN;
+    out.dhuha=hD===hD?t(noon-hD):NaN;
+    return out;
   }
   function daftar(now,l){
     var w=new Date(now+l.lng/15*3600000), out=[];
@@ -3028,6 +3083,134 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) .hbx.photo{min-height:0}
     document.addEventListener('pointerdown',function(){if(on&&!unlocked)buka(); if(on&&!izinMinta&&'Notification' in window&&Notification.permission==='default'){izinMinta=true;try{Notification.requestPermission()}catch(x){}}},{passive:true});
     setBell();
   })();
+
+  /* ===== Popup JADWAL SHOLAT (tombol di samping bilah cari): Imsak, Subuh, Terbit, Dhuha, Zuhur, Asar, Magrib, Isya + tanggal Hijriah + hadits shahih acak ===== */
+  (function(){
+    var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],
+        BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
+        HJR=['Muharram','Shafar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Sya\u2019ban','Ramadhan','Syawal','Dzulqa\u2019dah','Dzulhijjah'],
+        SUMBER={gps:'GPS',manual:'pilihan Anda',ip:'perkiraan jaringan',bawaan:'lokasi bawaan'};
+    /* kata mutiara: hadits-hadits shahih dari Shahih Bukhari & Shahih Muslim (terjemahan ringkas) */
+    var HADITS=[
+      ['Sesungguhnya setiap amal itu tergantung pada niatnya, dan setiap orang akan mendapatkan sesuai apa yang ia niatkan.','HR. Bukhari & Muslim'],
+      ['Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.','HR. Bukhari & Muslim'],
+      ['Tidak sempurna iman salah seorang di antara kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri.','HR. Bukhari & Muslim'],
+      ['Sebaik-baik kalian adalah orang yang belajar Al-Qur\u2019an dan mengajarkannya.','HR. Bukhari'],
+      ['Orang yang kuat bukanlah yang menang dalam bergulat, tetapi orang yang mampu menguasai dirinya ketika marah.','HR. Bukhari & Muslim'],
+      ['Seorang muslim adalah orang yang kaum muslimin lainnya selamat dari gangguan lisan dan tangannya.','HR. Bukhari & Muslim'],
+      ['Barang siapa menempuh suatu jalan untuk mencari ilmu, Allah akan memudahkan baginya jalan menuju surga.','HR. Muslim'],
+      ['Ada dua nikmat yang banyak manusia tertipu di dalamnya: kesehatan dan waktu luang.','HR. Bukhari'],
+      ['Permudahlah dan jangan mempersulit, berilah kabar gembira dan jangan membuat orang lari menjauh.','HR. Bukhari & Muslim'],
+      ['Tidak akan masuk surga orang yang di dalam hatinya terdapat kesombongan sebesar biji sawi.','HR. Muslim'],
+      ['Barang siapa tidak menyayangi (sesama), ia tidak akan disayangi.','HR. Bukhari & Muslim'],
+      ['Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Dia melihat kepada hati dan amal kalian.','HR. Muslim'],
+      ['Agama itu adalah nasihat.','HR. Muslim'],
+      ['Bersuci adalah separuh dari iman.','HR. Muslim'],
+      ['Sedekah tidak akan mengurangi harta.','HR. Muslim'],
+      ['Tangan yang di atas (pemberi) lebih baik daripada tangan yang di bawah (peminta).','HR. Bukhari & Muslim'],
+      ['Barang siapa menutupi aib seorang muslim, Allah akan menutupi aibnya di dunia dan akhirat.','HR. Muslim'],
+      ['Barang siapa meringankan kesusahan seorang mukmin di dunia, Allah akan meringankan kesusahannya pada hari kiamat.','HR. Muslim'],
+      ['Hendaklah kalian selalu jujur, karena kejujuran membawa kepada kebaikan, dan kebaikan membawa ke surga.','HR. Bukhari & Muslim'],
+      ['Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia memuliakan tamunya.','HR. Bukhari & Muslim'],
+      ['Barang siapa beriman kepada Allah dan hari akhir, janganlah ia menyakiti tetangganya.','HR. Bukhari & Muslim'],
+      ['Dua kalimat yang ringan di lisan, berat di timbangan, dan dicintai oleh Allah Yang Maha Pengasih: Subhanallahi wa bihamdihi, Subhanallahil \u2018azhim.','HR. Bukhari & Muslim'],
+      ['Perumpamaan shalat lima waktu seperti sungai yang deras mengalir di depan pintu rumah salah seorang dari kalian; ia mandi di dalamnya lima kali setiap hari.','HR. Muslim'],
+      ['Barang siapa shalat Subuh, maka ia berada dalam jaminan (perlindungan) Allah.','HR. Muslim'],
+      ['Tidaklah seorang muslim tertimpa kelelahan, sakit, kekhawatiran, kesedihan, gangguan, atau kesusahan, bahkan duri yang menusuknya, melainkan Allah menghapus dengannya sebagian dosa-dosanya.','HR. Bukhari & Muslim'],
+      ['Sesungguhnya Allah itu indah dan menyukai keindahan. Sombong adalah menolak kebenaran dan meremehkan manusia.','HR. Muslim'],
+      ['Aku dan orang yang mengurus anak yatim berada di surga seperti ini (beliau mengisyaratkan dengan jari telunjuk dan jari tengah).','HR. Bukhari'],
+      ['Shalat lima waktu, Jumat ke Jumat, dan Ramadhan ke Ramadhan adalah penghapus dosa di antaranya, selama dosa-dosa besar dijauhi.','HR. Muslim'],
+      ['Janganlah kalian saling mendengki, saling membenci, dan saling membelakangi. Jadilah kalian hamba-hamba Allah yang bersaudara.','HR. Muslim'],
+      ['Kekayaan bukanlah banyaknya harta, tetapi kekayaan (sejati) adalah kayanya hati.','HR. Bukhari & Muslim'],
+      ['Barang siapa yang Allah kehendaki kebaikan baginya, Allah akan memahamkannya dalam urusan agama.','HR. Bukhari & Muslim'],
+      ['Jauhilah prasangka, karena prasangka adalah ucapan yang paling dusta.','HR. Bukhari & Muslim']
+    ];
+    /* tipe ikon: m = bulan, r = matahari di ufuk, s = matahari */
+    var ROWS=[['imsak','Imsak','m'],['subuh','Subuh','m'],['terbit','Terbit','r'],['dhuha','Dhuha','s'],['dzuhur','Zuhur','s'],['ashar','Asar','s'],['maghrib','Magrib','r'],['isya','Isya','m']];
+    var IK={
+      m:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>',
+      r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 19h18M7 19a5 5 0 0 1 10 0M12 5v4M4.9 9.9l1.6 1.6M19.1 9.9l-1.6 1.6"/></svg>',
+      s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'
+    };
+    var bd=null, timer=null, lastQ=-1, opener=null;
+
+    function fmt(ms){ if(!isFinite(ms))return '--.--'; var d=new Date(ms); return p2(d.getHours())+'.'+p2(d.getMinutes()) }
+    function hariWaktu(now,off){
+      var w=new Date(now+L.lng/15*3600000), y=w.getUTCFullYear(), m=w.getUTCMonth(), d=w.getUTCDate()+off;
+      var a=hari(L.lat,L.lng,L.alt||0,y,m,d), b=new Date(Date.UTC(y,m,d));
+      return {y:b.getUTCFullYear(), m:b.getUTCMonth(), d:b.getUTCDate(), dow:b.getUTCDay(),
+        t:{imsak:a[0]-10*MS, subuh:a[0], terbit:a.terbit, dhuha:a.dhuha, dzuhur:a[1], ashar:a[2], maghrib:a[3], isya:a[4]}};
+    }
+    function hijri(y,m,d){
+      try{
+        var o={}; new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'})
+          .formatToParts(new Date(Date.UTC(y,m,d,12))).forEach(function(p){o[p.type]=p.value});
+        var hm_=parseInt(o.month,10), hd=parseInt(o.day,10), hy=parseInt(o.year,10);
+        return (hm_>=1&&hm_<=12&&hd>0&&hy>0)?hd+' '+HJR[hm_-1]+' '+hy:'';
+      }catch(e){return ''}
+    }
+    function acak(){
+      var i; do{i=Math.floor(Math.random()*HADITS.length)}while(i===lastQ&&HADITS.length>1);
+      lastQ=i; el('jdqt').textContent='\u201C'+HADITS[i][0]+'\u201D'; el('jdqs').textContent='\u2014 '+HADITS[i][1];
+    }
+    function segarkan(){
+      if(!bd)return;
+      var now=Date.now(), H=hariWaktu(now,0), ev=ROWS.map(function(r){return {k:r[0],n:r[1],t:H.t[r[0]]}}), cur=-1, nx=null, besok=false;
+      ev.forEach(function(e,i){ if(e.t<=now)cur=i });
+      if(cur+1<ev.length) nx=ev[cur+1]; else { nx={n:'Imsak',t:hariWaktu(now,1).t.imsak}; besok=true; }
+      el('jdh1').textContent=nx.n+' '+fmt(nx.t);
+      el('jdh2').textContent=(besok?'besok pagi, ':'')+'dalam '+durasi(Math.max(1,Math.ceil((nx.t-now)/MS)));
+      el('jdtg1').textContent='Hari ini / '+HARI[H.dow];
+      var hj=hijri(H.y,H.m,H.d);
+      el('jdtg2').textContent=H.d+' '+BLN[H.m]+' '+H.y+(hj?' / '+hj:'');
+      ev.forEach(function(e,i){
+        var r=el('jdr-'+e.k); if(!r)return;
+        r.querySelector('.jdt').textContent=fmt(e.t);
+        r.className='jdr ty-'+ROWS[i][2]+(i===cur?' now':'')+((!besok&&nx&&nx.k===e.k)?' nx':'');
+      });
+      el('jdft').textContent='Wilayah: '+(L.nama||'lokasi perkiraan')+(SUMBER[L.sumber]?' ('+SUMBER[L.sumber]+')':'')+'. Metode LFNU (Kemenag/NU), dihitung di perangkat. Imsak = Subuh \u2212 10 menit.';
+    }
+    function tekan(e){
+      if(!bd)return;
+      if(e.key==='Escape'||e.key==='Esc'){ e.preventDefault(); e.stopPropagation(); tutup(); return }
+      if(e.key==='Tab'){
+        var f=[].slice.call(bd.querySelectorAll('button,[tabindex="0"]')); if(!f.length)return;
+        var a=document.activeElement, i=f.indexOf(a);
+        if(e.shiftKey&&(i<=0)){ e.preventDefault(); f[f.length-1].focus() }
+        else if(!e.shiftKey&&(i===f.length-1)){ e.preventDefault(); f[0].focus() }
+        else if(i<0){ e.preventDefault(); f[0].focus() }
+      }
+    }
+    function buka(){
+      if(bd)return; opener=document.activeElement;
+      bd=document.createElement('div'); bd.id='jdbd';
+      var rows=ROWS.map(function(r){return '<div class="jdr ty-'+r[2]+'" id="jdr-'+r[0]+'"><span class="jdi">'+IK[r[2]]+'</span><span class="jdn">'+r[1]+'</span><span class="jdt">--.--</span></div>'}).join('');
+      bd.innerHTML='<section id="jdwin" role="dialog" aria-modal="true" aria-labelledby="jdh1" tabindex="-1">'
+        +'<div id="jdhd"><div class="jdtt"><b id="jdh1">Jadwal Sholat</b><small id="jdh2"></small></div>'
+        +'<button type="button" class="jdib" id="jdloc" aria-label="Perbarui lokasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></button>'
+        +'<button type="button" class="jdib" id="jdx" aria-label="Tutup jadwal sholat">\u00d7</button></div>'
+        +'<div id="jdbody">'
+        +'<div id="jdq" role="button" tabindex="0" aria-live="polite" aria-label="Kata mutiara. Ketuk untuk hadits lainnya"><p id="jdqt"></p><cite id="jdqs"></cite><small id="jdqh">ketuk untuk hadits lainnya</small></div>'
+        +'<div id="jdtg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b id="jdtg1"></b><span id="jdtg2"></span></div></div>'
+        +'<div id="jdls" role="list">'+rows+'</div>'
+        +'<p id="jdft"></p></div></section>';
+      document.body.appendChild(bd);
+      bd.addEventListener('click',function(e){ if(e.target===bd)tutup() });
+      el('jdx').onclick=tutup;
+      el('jdloc').onclick=function(){ minta(true); setTimeout(segarkan,2500); setTimeout(segarkan,7000) };
+      var q=el('jdq'); q.onclick=acak; q.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); acak() } };
+      document.addEventListener('keydown',tekan,true);
+      acak(); segarkan(); timer=setInterval(segarkan,5000);
+      el('jdwin').focus();
+    }
+    function tutup(){
+      if(!bd)return; clearInterval(timer); timer=null; document.removeEventListener('keydown',tekan,true);
+      bd.parentNode&&bd.parentNode.removeChild(bd); bd=null;
+      if(opener&&opener.focus){ try{opener.focus()}catch(e){} }
+    }
+    /* skrip ini berjalan SEBELUM markup #hbar ada di halaman -> pakai delegasi klik di dokumen, bukan menempel langsung ke tombol */
+    document.addEventListener('click',function(e){ var t=e.target&&e.target.closest?e.target.closest('#jdw'):null; if(t)buka() });
+  })();
   window.__jadwalSholat.uji=function(n){buka();bunyi({n:n||'SUBUH',t:Date.now()},true);tick()};
   isi(); otomatis(); setInterval(tick,1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden){isi();otomatis()}});
@@ -3089,12 +3272,14 @@ html:not(#_):not(#_):not(#_):not(#_):not(#_) .hbx.photo{min-height:0}
 })();
 </script>
   <div id="hbar">
-    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Cari surat, ayat, atau 2:255" aria-label="Pencarian">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Cari surat, ayat, 2:255" aria-label="Pencarian">
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tab-s" data-t="s" aria-selected="true">Surat</button>
       <button class="tab" role="tab" id="tab-j" data-t="j" aria-selected="false">Juz</button>
       <button class="tab" role="tab" id="tab-b" data-t="b" aria-selected="false">Penanda</button>
     </div>
+    <!-- tombol Jadwal Sholat: diletakkan SETELAH .tabs utama di DOM (kode tab memakai querySelector('.tabs') pertama), ditaruh di samping bilah cari lewat CSS grid -->
+    <div class="tabs jdwrap"><button class="tab" type="button" id="jdw" aria-haspopup="dialog" aria-selected="false" aria-label="Buka jadwal sholat">Jadwal Sholat</button></div>
   </div>
   <div id="hscroll">
     <div id="resume"></div>
