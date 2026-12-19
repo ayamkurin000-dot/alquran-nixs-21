@@ -2022,22 +2022,19 @@ html:not(#_):not(#_) #jdx{font-size:30px}
 html:not(#_):not(#_) #jdbody{padding:8px 9px 9px;gap:6px;scrollbar-width:none}
 html:not(#_):not(#_) #jdbody::-webkit-scrollbar{display:none}
 
-/* HADITS: latar berbeda (hijau-toska/biru/ungu per kategori) + baris rapat */
-html:not(#_):not(#_) #jdq{padding:8px 12px 6px;border-radius:12px;border:1px solid #2ee6c0;color:#e8fff9;overflow:hidden;
-  background:linear-gradient(160deg,#06403a 0%,#0a5a4f 55%,#073a3a 100%);
-  box-shadow:inset 0 0 18px rgba(46,230,192,.16),0 0 10px rgba(46,230,192,.18);transition:transform .15s}
+/* HADITS / MUTIARA: mengikuti gaya jendela terjemah di pemutar (latar, tekstur, warna & cahaya teks, huruf LCD); variabel --tr* disalin dari #pl lewat JS */
+html:not(#_):not(#_) #jdq{position:relative;padding:7px 11px 6px;border-radius:8px;overflow:hidden;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--trfg,#f3e6c4);
+  border:1px solid color-mix(in srgb,var(--trbg,#0f3d22) 55%,#000);
+  background:var(--trtex,none),var(--trbg,#0f3d22);
+  box-shadow:var(--trsh,inset 0 1px 4px #000);transition:transform .15s}
 html:not(#_):not(#_) #jdq:active{transform:scale(.985)}
-html:not(#_):not(#_) #jdq[data-k="u"]{border-color:#5aa9ff;background:linear-gradient(160deg,#0b2450 0%,#123a7a 55%,#0b2a5c 100%);box-shadow:inset 0 0 18px rgba(90,169,255,.18),0 0 10px rgba(90,169,255,.2)}
-html:not(#_):not(#_) #jdq[data-k="s"]{border-color:#c28bff;background:linear-gradient(160deg,#2a0e4d 0%,#4a1f86 55%,#34135f 100%);box-shadow:inset 0 0 18px rgba(194,139,255,.2),0 0 10px rgba(194,139,255,.22)}
-html:not(#_):not(#_) #jdq::before{content:"";position:absolute;left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:jdpindai 3.6s linear infinite;pointer-events:none}
-@keyframes jdpindai{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
-html:not(#_):not(#_) #jdqk{margin-bottom:3px;padding:1px 8px;font-size:9.5px;letter-spacing:.14em;background:rgba(0,0,0,.35);color:#7dffe3;border:1px solid rgba(125,255,227,.45)}
-html:not(#_):not(#_) #jdq[data-k="u"] #jdqk{color:#a9d2ff;border-color:rgba(169,210,255,.5);background:rgba(0,0,0,.35)}
-html:not(#_):not(#_) #jdq[data-k="s"] #jdqk{color:#e2c8ff;border-color:rgba(226,200,255,.5);background:rgba(0,0,0,.35)}
-html:not(#_):not(#_) #jdqt{font-size:13px;line-height:1.3;font-weight:500;color:#f2fffb;animation:jdteks .45s both}
-@keyframes jdteks{from{opacity:0;transform:translateY(4px)}}
-html:not(#_):not(#_) #jdqs{margin-top:4px;font-size:11.5px;line-height:1.2;color:#ffe08a;font-weight:600}
-html:not(#_):not(#_) #jdqh{margin-top:3px;font-size:9.5px;line-height:1.1;opacity:.6;color:#fff}
+html:not(#_):not(#_) #jdqk{margin-bottom:3px;padding:0 7px;font-size:9px;letter-spacing:.14em;background:rgba(0,0,0,.3);color:var(--trfg,#f3e6c4);
+  border:1px solid color-mix(in srgb,var(--trfg,#f3e6c4) 45%,transparent);text-shadow:none}
+html:not(#_):not(#_) #jdqt{margin:0;font-family:inherit;font-size:12.5px;line-height:1.4em;font-weight:400;letter-spacing:.01em;
+  color:var(--trfg,#f3e6c4);text-shadow:var(--trgl,0 0 5px rgba(243,230,196,.5));animation:var(--tran,none)}
+html:not(#_):not(#_) #jdqs{margin-top:4px;font-size:11px;line-height:1.2;font-weight:700;color:var(--trfg,#f3e6c4);text-shadow:var(--trgl,none);opacity:.85}
+html:not(#_):not(#_) #jdqh{margin-top:3px;font-size:9px;line-height:1.1;opacity:.5;color:var(--trfg,#f3e6c4);text-shadow:none}
 
 /* tanggal: satu baris ramping */
 html:not(#_):not(#_) #jdtg{gap:10px;padding:6px 11px;border-radius:11px;background:linear-gradient(90deg,color-mix(in srgb,var(--jc) 20%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--jc) 32%,transparent);color:#eaf1ff}
@@ -3268,12 +3265,19 @@ html:not(#_):not(#_) #jdft{font-size:9.5px;line-height:1.3;opacity:.55;color:#cf
         return (hm_>=1&&hm_<=12&&hd>0&&hy>0)?hd+' '+HJR[hm_-1]+' '+hy:'';
       }catch(e){return ''}
     }
+    /* salin gaya jendela terjemah pemutar (latar, tekstur, warna & cahaya teks) ke kotak mutiara */
+    function gayaTr(){
+      var q=el('jdq'), pl=document.getElementById('pl'); if(!q||!pl)return;
+      ['--trfg','--trbg','--trtex','--trgl','--trgl2','--tran','--trsh'].forEach(function(k){
+        var v=pl.style.getPropertyValue(k); if(v)q.style.setProperty(k,v); else q.style.removeProperty(k)
+      });
+    }
     function acak(){
       /* 60% hadits shahih, 40% mutiara ulama/sufi; tidak mengulang yang barusan tampil */
       var h=[],u=[]; HADITS.forEach(function(x,i){ (x[2]==='h'?h:u).push(i) });
       var pool=(Math.random()<0.6)?h:u, i; do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===lastQ&&pool.length>1);
       lastQ=i; var x=HADITS[i];
-      el('jdqk').textContent=KAT[x[2]]; el('jdq').setAttribute('data-k',x[2]);
+      gayaTr(); el('jdqk').textContent=KAT[x[2]]; el('jdq').setAttribute('data-k',x[2]);
       el('jdqt').textContent='\u201C'+x[0]+'\u201D'; el('jdqs').textContent='\u2014 '+x[1];
     }
     function segarkan(){
